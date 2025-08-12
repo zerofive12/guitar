@@ -1,0 +1,265 @@
+@import url('https://fonts.googleapis.com/css2?family=Kanit:wght@400;600;800&display=swap');
+
+/* RESET & BASE */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  font-size: 16px;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+body {
+  
+  font-family: 'Kanit', sans-serif;
+  background: linear-gradient(135deg, #141e30, #243b55);
+  color: #eee;
+  min-height: 100vh;
+  overflow-y: scroll;
+  background-image:
+    radial-gradient(circle at 10% 20%, rgba(255, 255, 255, 0.03) 0%, transparent 40%),
+    radial-gradient(circle at 80% 80%, rgba(255, 255, 255, 0.04) 0%, transparent 50%);
+}
+
+/* CUSTOM SCROLLBAR */
+::-webkit-scrollbar {
+  width: 12px;
+}
+::-webkit-scrollbar-track {
+  background: #1b2a47;
+}
+::-webkit-scrollbar-thumb {
+  background: #ff9800;
+  border-radius: 10px;
+  border: 3px solid #1b2a47;
+  transition: background-color 0.3s;
+}
+::-webkit-scrollbar-thumb:hover {
+  background-color: #ffc870;
+}
+
+/* HEADER */
+@keyframes headerGradientLoop {
+  0% {
+    background-color: #00ff00; /* เขียว */
+  }
+  25% {
+    background-color: #800080; /* ม่วง */
+  }
+  50% {
+    background-color: #ffffff; /* ขาว */
+    color: #000; /* ปรับข้อความสีดำบนพื้นขาว */
+  }
+  75% {
+    background-color: #000000; /* ดำ */
+    color: #eee; /* ปรับข้อความสีขาวบนพื้นดำ */
+  }
+  100% {
+    background-color: #00ff00; /* กลับไปเขียว */
+    color: #eee;
+  }
+}
+
+header.header {
+  animation: headerGradientLoop 30s linear infinite;
+  transition: color 1s ease;
+  color: #eee; /* สีข้อความเริ่มต้น */
+  box-shadow: 0 4px 10px rgba(255, 143, 0, 0.5);
+  padding: 3rem 1rem 2rem 1rem;
+  text-align: center;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  /* ลบ background เดิมออก */
+  background: none;
+}
+
+
+/* NAV BACK BUTTON */
+nav a.back-btn {
+  display: inline-block;
+  margin: 1rem auto 2rem auto;
+  padding: 0.75rem 1.75rem;
+  background: #ff6f00;
+  color: #fff;
+  border-radius: 40px;
+  font-weight: 600;
+  text-decoration: none;
+  box-shadow: 0 0 15px #ff6f00;
+  transition: all 0.3s ease;
+  user-select: none;
+}
+
+nav a.back-btn:hover {
+  background: #ff8f00;
+  box-shadow: 0 0 25px #ff8f00;
+  transform: scale(1.05);
+}
+
+/* MENU GRID */
+main.menu-grid {
+  max-width: 960px;
+  margin: 0 auto 3rem auto;
+  padding: 1rem 1.5rem;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 2rem;
+}
+
+main.menu-grid a.menu-card {
+  background: linear-gradient(145deg, #333, #222);
+  box-shadow:
+    4px 4px 8px #1a1a1a,
+    -4px -4px 8px #3a3a3a;
+  padding: 3rem 1rem;
+  border-radius: 24px;
+  font-weight: 700;
+  font-size: 1.4rem;
+  color: #ffb347;
+  text-decoration: none;
+  text-align: center;
+  cursor: pointer;
+  user-select: none;
+  transition: all 0.35s ease;
+  position: relative;
+  overflow: hidden;
+}
+
+main.menu-grid a.menu-card::before {
+  content: "";
+  position: absolute;
+  width: 120%;
+  height: 120%;
+  background: radial-gradient(circle at center, rgba(255, 152, 0, 0.3), transparent 80%);
+  top: -10%;
+  left: -10%;
+  opacity: 0;
+  transition: opacity 0.4s ease;
+  pointer-events: none;
+  border-radius: 24px;
+  filter: blur(12px);
+}
+
+main.menu-grid a.menu-card:hover::before {
+  opacity: 1;
+}
+
+main.menu-grid a.menu-card:hover {
+  color: #fff;
+  background: linear-gradient(145deg, #ff9800, #f57c00);
+  box-shadow:
+    0 0 20px #ff9800,
+    0 0 40px #f57c00;
+  transform: translateY(-6px);
+}
+
+/* CHORD GRID */
+main.chord-grid {
+  max-width: 1000px;
+  margin: 0 auto 4rem auto;
+  padding: 0 2rem;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 2.5rem;
+}
+
+/* CHORD CARD */
+.chord-card {
+  background: #1f1f1f;
+  border-radius: 20px;
+  padding: 2rem 1.5rem 3rem 1.5rem;
+  box-shadow:
+    6px 6px 20px #111,
+    -6px -6px 20px #2a2a2a;
+  text-align: center;
+  transition: all 0.4s ease;
+  cursor: pointer;
+  user-select: none;
+  position: relative;
+  overflow: hidden;
+}
+
+.chord-card:hover {
+  box-shadow:
+    0 0 20px #ff9800,
+    0 0 40px #ffa726;
+  transform: translateY(-8px) scale(1.04);
+}
+
+.chord-card h2 {
+  font-size: 2.2rem;
+  font-weight: 800;
+  margin-bottom: 1rem;
+  color: #ffb74d;
+  text-shadow: 0 0 5px #ffb74d;
+}
+
+.chord-card img {
+  width: 160px;
+  height: auto;
+  border-radius: 12px;
+  box-shadow:
+    0 6px 10px rgba(255, 152, 0, 0.4);
+  transition: transform 0.3s ease;
+  filter: drop-shadow(0 0 6px #ffb74d);
+}
+
+.chord-card:hover img {
+  transform: scale(1.08);
+}
+
+/* RESPONSIVE */
+@media screen and (max-width: 720px) {
+  main.menu-grid {
+    grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+    padding: 1rem 1rem;
+  }
+
+  main.chord-grid {
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    padding: 0 1rem;
+    gap: 1.5rem;
+  }
+
+  .chord-card h2 {
+    font-size: 1.8rem;
+  }
+
+  .chord-card img {
+    width: 120px;
+  }
+}
+
+/* FOOTER */
+footer {
+  text-align: center;
+  padding: 1.5rem 1rem;
+  color: #bbb;
+  font-size: 0.9rem;
+  user-select: none;
+}
+
+/* EXTRA BUTTON STYLES */
+button, .btn {
+  background: #ff9800;
+  border: none;
+  border-radius: 28px;
+  color: #fff;
+  cursor: pointer;
+  font-weight: 700;
+  padding: 0.6rem 1.8rem;
+  font-size: 1rem;
+  box-shadow: 0 3px 6px #ff9800aa;
+  transition: all 0.25s ease;
+}
+
+button:hover, .btn:hover {
+  background: #f57c00;
+  box-shadow: 0 5px 15px #f57c00cc;
+  transform: scale(1.05);
+}  
